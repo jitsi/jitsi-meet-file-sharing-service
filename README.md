@@ -77,3 +77,4 @@ Example metadata:
 - `JWT_PUBLIC_KEY_PATH`: Path to the RS256 public key file used to verify JWT tokens (required)
 - `PRESIGNED_URL_SECRET`: Secret used to sign download URLs (required)
 - `UPLOAD_DIR`: Directory for uploaded files (default: ./uploads)
+- `TRUST_PROXY`: Express [`trust proxy`](https://expressjs.com/en/guide/behind-proxies.html) setting, used to find the client IP for rate limiting (default: `loopback`, for Nginx on the same host). Set it to the proxy's address (e.g. `loopback, 172.17.0.1`) or a hop count when the proxy runs elsewhere, for example in another Docker container.
