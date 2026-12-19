@@ -1,6 +1,7 @@
 import { Response, Router } from 'express';
 
 import { authenticateToken, requireFileUploadFeature } from '../middleware/auth';
+import { handleUploadError } from '../middleware/uploadErrors';
 import { FileStorageService } from '../services/fileStorage';
 import {
     IAddDocumentResponse,
@@ -220,5 +221,8 @@ router.get('/download/:fileId', async (req: any, res: Response) => {
         res.status(500).json({ error: 'Internal server error' });
     }
 });
+
+// Answer upload errors (file type, size) with JSON instead of Express's 500 page.
+router.use(handleUploadError);
 
 export default router;

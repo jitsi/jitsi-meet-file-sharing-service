@@ -2,6 +2,21 @@ import multer from 'multer';
 
 const storage = multer.memoryStorage();
 
+/**
+ * The upload limit in bytes.
+ */
+export const MAX_UPLOAD_SIZE = 10 * 1024 * 1024; // 10 MB
+
+/**
+ * Raised by the file filter for a MIME type that is not in ALLOWED_MIME_TYPES.
+ */
+export class FileTypeNotAllowedError extends Error {
+    constructor(mimeType: string) {
+        super(`File type not allowed: ${mimeType}`);
+        this.name = 'FileTypeNotAllowedError';
+    }
+}
+
 // Allowlist of accepted MIME types. Executable and script types are intentionally excluded.
 export const ALLOWED_MIME_TYPES = new Set([
     // Documents
@@ -49,11 +64,11 @@ export function isExecutableBuffer(buf: Buffer): boolean {
 export const upload = multer({
     storage,
     limits: {
-        fileSize: 10 * 1024 * 1024 // 10 MB limit
+        fileSize: MAX_UPLOAD_SIZE
     },
     fileFilter: (_req, file, cb) => {
         if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
-            cb(new Error(`File type not allowed: ${file.mimetype}`));
+            cb(new FileTypeNotAllowedError(file.mimetype));
 
             return;
         }
